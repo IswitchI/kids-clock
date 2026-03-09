@@ -1,8 +1,8 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="uk">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Daily Kids Routine</title>
 
   <style>
@@ -17,91 +17,92 @@
       --lane-step: 54px;
     }
 
-    *{ box-sizing:border-box; }
+    * { box-sizing: border-box; }
 
-    html, body{
-      height:100%;
-      margin:0;
-      background:#000;
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: #000;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      overflow:hidden;
+      overflow: hidden;
     }
 
-    #stage{
-      position:fixed;
-      inset:0;
-      overflow:hidden;
-      background:#050812;
+    #stage {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      background: #050812;
     }
 
-    .bg{
-      position:absolute;
-      inset:0;
-      width:100%;
-      height:100%;
-      object-fit:cover;
-      opacity:1;
+    .bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 1;
       transition: opacity var(--fade-ms) ease-in-out;
-      transform:translateZ(0);
+      transform: translateZ(0);
     }
 
-    #vignette{
-      position:absolute;
-      inset:0;
+    #vignette {
+      position: absolute;
+      inset: 0;
       background:
         radial-gradient(1200px 700px at 50% 35%, rgba(0,0,0,0.08), rgba(0,0,0,0.30) 70%, rgba(0,0,0,0.45)),
         linear-gradient(to bottom, rgba(0,0,0,0.10), rgba(0,0,0,0.25));
-      pointer-events:none;
-      z-index:10;
+      pointer-events: none;
+      z-index: 10;
     }
 
-    #timelineWrap{
-      position:absolute;
-      left:0;
-      right:0;
+    #timelineWrap {
+      position: absolute;
+      left: 0;
+      right: 0;
       bottom: var(--timeline-bottom);
       padding: 0 var(--pad-x);
-      z-index:70;
+      z-index: 70;
       transition: opacity 400ms ease;
     }
 
-    #timelineWrap.hidden{
-      opacity:0;
-      pointer-events:none;
+    #timelineWrap.hidden {
+      opacity: 0;
+      pointer-events: none;
     }
 
-    .timeline-rail{
+    .timeline-rail {
       height: var(--rail-h);
-      border-radius:999px;
+      border-radius: 999px;
       background: rgba(255,255,255,0.14);
       backdrop-filter: blur(10px);
       box-shadow:
         0 6px 24px rgba(0,0,0,0.25),
         inset 0 0 0 1px rgba(255,255,255,0.16);
-      position:relative;
-      overflow:visible;
+      position: relative;
+      overflow: visible;
     }
 
-    .timeline-rail::after{
-      content:"";
-      position:absolute;
-      left:0;
-      right:0;
-      top:50%;
-      height:2px;
-      transform:translateY(-50%);
+    .timeline-rail::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 2px;
+      transform: translateY(-50%);
       background: rgba(255,255,255,0.20);
-      pointer-events:none;
+      pointer-events: none;
     }
 
-    .timeline-fill{
-      position:absolute;
-      left:0;
-      top:0;
-      height:100%;
-      width:0%;
-      border-radius:999px;
-      background: linear-gradient(90deg,
+    .timeline-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(
+        90deg,
         rgba(255,255,255,0.88),
         rgba(255,255,255,0.52),
         rgba(120,220,255,0.42)
@@ -109,75 +110,73 @@
       box-shadow:
         0 0 20px rgba(255,255,255,0.40),
         0 0 48px rgba(120,220,255,0.22);
-      mix-blend-mode:screen;
+      mix-blend-mode: screen;
     }
 
-    /* Івенти */
-    #events{
-      position:absolute;
-      left:0;
-      right:0;
-      top:-74px;
-      height:0;
-      z-index:75;
-      pointer-events:none;
+    #events {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -74px;
+      height: 0;
+      z-index: 75;
+      pointer-events: none;
     }
 
-    .event{
-      position:absolute;
-      transform:translateX(-50%);
-      display:flex;
-      flex-direction:column;
-      align-items:center;
-      gap:6px;
+    .event {
+      position: absolute;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
     }
 
-    .event-icon{
+    .event-icon {
       width: var(--event-size);
       height: var(--event-size);
-      border-radius:14px;
+      border-radius: 14px;
       background: rgba(0,0,0,0.30);
       backdrop-filter: blur(10px);
       box-shadow: 0 10px 24px rgba(0,0,0,0.25);
       border: 1px solid rgba(255,255,255,0.14);
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      font-size:24px;
-      line-height:1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      line-height: 1;
     }
 
-    .event-stem{
-      width:2px;
-      height:34px;
+    .event-stem {
+      width: 2px;
+      height: 34px;
       background: rgba(255,255,255,0.35);
-      border-radius:2px;
+      border-radius: 2px;
       box-shadow: 0 0 12px rgba(255,255,255,0.15);
     }
 
-    .event-dot{
-      width:10px;
-      height:10px;
-      border-radius:50%;
+    .event-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
       background: rgba(255,255,255,0.90);
       box-shadow: 0 0 14px rgba(120,220,255,0.20);
       margin-top: calc(var(--rail-h) / 2 - 5px);
     }
 
-    /* Маркер часу */
-    #marker{
-      position:absolute;
-      top:50%;
-      left:0%;
+    #marker {
+      position: absolute;
+      top: 50%;
+      left: 0%;
       transform: translate(-50%, -50%);
-      z-index:78;
-      pointer-events:none;
+      z-index: 78;
+      pointer-events: none;
     }
 
-    .marker-pin{
-      width:18px;
-      height:18px;
-      border-radius:50%;
+    .marker-pin {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
       background: rgba(255,255,255,0.96);
       box-shadow:
         0 0 0 6px rgba(255,255,255,0.14),
@@ -187,44 +186,57 @@
       margin: 0 auto;
     }
 
-    .marker-time{
-      margin-top:18px;
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      padding:10px 14px;
-      border-radius:16px;
-      font-weight:900;
-      font-size:22px;
-      letter-spacing:0.5px;
+    .marker-time {
+      margin-top: 18px;
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 16px;
       background: rgba(0,0,0,0.38);
       backdrop-filter: blur(10px);
       box-shadow:
         0 10px 30px rgba(0,0,0,0.35),
         inset 0 0 0 1px rgba(255,255,255,0.16);
       color: rgba(255,255,255,0.94);
-      position:relative;
-      white-space:nowrap;
+      position: relative;
+      white-space: nowrap;
     }
 
-    .marker-time::before{
-      content:"";
-      position:absolute;
-      width:10px;
-      height:10px;
-      left:50%;
-      top:-6px;
+    .marker-time::before {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      left: 50%;
+      top: -6px;
       transform: translateX(-50%) rotate(45deg);
       background: rgba(0,0,0,0.38);
       border-left: 1px solid rgba(255,255,255,0.10);
       border-top: 1px solid rgba(255,255,255,0.10);
-      z-index:-1;
+      z-index: -1;
     }
 
-    /* необов'язково: якщо треба прибрати виділення/контекст */
-    img{
-      user-select:none;
-      -webkit-user-drag:none;
+    .time-main {
+      font-weight: 900;
+      font-size: 22px;
+      letter-spacing: 0.5px;
+      line-height: 1;
+    }
+
+    .time-suffix {
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.8px;
+      opacity: 0.88;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    img {
+      user-select: none;
+      -webkit-user-drag: none;
     }
   </style>
 </head>
@@ -241,7 +253,10 @@
 
         <div id="marker">
           <div class="marker-pin"></div>
-          <div class="marker-time" id="markerTime">--:--</div>
+          <div class="marker-time" id="markerTime">
+            <span class="time-main" id="timeMain">--:--</span>
+            <span class="time-suffix" id="timeSuffix">AM</span>
+          </div>
         </div>
       </div>
     </div>
@@ -255,29 +270,30 @@
     const NIGHT_START = "23:00";
 
     const schedule = [
-      { time: "07:00", img: "1.png" },
-      { time: "08:00", img: "2.png" },
-      { time: "09:00", img: "3.png" },
-      { time: "10:00", img: "4.png" },
-      { time: "11:00", img: "5.png" },
-      { time: "12:00", img: "5.png" },
-      { time: "13:00", img: "6.png" },
-      { time: "14:00", img: "7.png" },
-      { time: "15:00", img: "7.png" },
-      { time: "16:00", img: "8.png" },
-      { time: "17:00", img: "9.png" },
-      { time: "18:00", img: "10.png" },
-      { time: "19:00", img: "11.png" },
-      { time: "20:00", img: "12.png" },
-      { time: "21:00", img: "13.png" },
-      { time: "21:30", img: "14.png" },
-      { time: "22:00", img: "15.png" },
-      { time: "23:00", img: "16.png" }
+      { time: "07:00", img: "1.jpg" },
+      { time: "08:00", img: "2.jpg" },
+      { time: "09:00", img: "3.jpg" },
+      { time: "10:00", img: "4.jpg" },
+      { time: "11:00", img: "5.jpg" },
+      { time: "12:00", img: "5.jpg" },
+      { time: "13:00", img: "6.jpg" },
+      { time: "14:00", img: "7.jpg" },
+      { time: "15:00", img: "7.jpg" },
+      { time: "16:00", img: "8.jpg" },
+      { time: "17:00", img: "9.jpg" },
+      { time: "18:00", img: "10.jpg" },
+      { time: "19:00", img: "11.jpg" },
+      { time: "20:00", img: "12.jpg" },
+      { time: "21:00", img: "13.jpg" },
+      { time: "21:30", img: "14.jpg" },
+      { time: "22:00", img: "15.jpg" },
+      { time: "23:00", img: "16.jpg" }
     ];
 
     const eventsConfig = [
       { time: "08:00", icon: "🍳" },
-      { time: "10:00", icon: "🚶" },
+      { time: "09:00", icon: "🏫" },
+      { time: "12:00", icon: "🍽️" },
       { time: "14:00", icon: "😴" },
       { time: "20:00", icon: "🎮" },
       { time: "21:30", icon: "🛁" },
@@ -291,55 +307,68 @@
     const rail = document.getElementById("rail");
     const fill = document.getElementById("fill");
     const marker = document.getElementById("marker");
-    const markerTime = document.getElementById("markerTime");
+    const timeMain = document.getElementById("timeMain");
+    const timeSuffix = document.getElementById("timeSuffix");
     const eventsBox = document.getElementById("events");
 
     let showingA = true;
 
-    function pad2(n){
+    function pad2(n) {
       return String(n).padStart(2, "0");
     }
 
-    function minutes(t){
+    function formatAmPmParts(totalMinutes) {
+      const h24 = Math.floor(totalMinutes / 60);
+      const mm = totalMinutes % 60;
+      const suffix = h24 >= 12 ? "PM" : "AM";
+      let h12 = h24 % 12;
+      if (h12 === 0) h12 = 12;
+      return {
+        main: `${h12}:${pad2(mm)}`,
+        suffix
+      };
+    }
+
+    function minutes(t) {
       const [h, m] = t.split(":").map(Number);
       return h * 60 + m;
     }
 
-    function clamp(v, a, b){
+    function clamp(v, a, b) {
       return Math.max(a, Math.min(b, v));
     }
 
-    function nowMinutes(){
+    function nowMinutes() {
       const d = new Date();
       return d.getHours() * 60 + d.getMinutes();
     }
 
-    function isNight(curMin){
+    function isNight(curMin) {
       const nightStart = minutes(NIGHT_START);
       const dayStart = minutes(DAY_START);
       return curMin >= nightStart || curMin < dayStart;
     }
 
-    function getCurrentImageFile(){
+    function getCurrentImageFile() {
       const cur = nowMinutes();
 
       if (isNight(cur)) return "16.jpg";
 
       let selected = schedule[0].img;
-      for (const s of schedule){
+      for (const s of schedule) {
         const sm = minutes(s.time);
-        if (cur >= sm && !isNight(cur)){
+        if (cur >= sm && !isNight(cur)) {
           selected = s.img;
         }
       }
       return selected;
     }
 
-    function setBackgroundWithFade(file){
+    function setBackgroundWithFade(file) {
       const url = `${IMG_DIR}/${file}`;
 
       const front = showingA ? bgA : bgB;
-      const back  = showingA ? bgB : bgA;
+      const back = showingA ? bgB : bgA;
 
       if (front.dataset.src === url) return;
 
@@ -357,16 +386,16 @@
       });
     }
 
-    function layoutEvents(events, railWidthPx, startMin, endMin){
+    function layoutEvents(events, railWidthPx, startMin, endMin) {
       const minGapPx = 58;
       const lanes = [];
       const placed = [];
 
-      for (const e of events){
+      for (const e of events) {
         const x = ((minutes(e.time) - startMin) / (endMin - startMin)) * railWidthPx;
 
         let lane = 0;
-        while (lane < lanes.length && Math.abs(x - lanes[lane]) < minGapPx){
+        while (lane < lanes.length && Math.abs(x - lanes[lane]) < minGapPx) {
           lane++;
         }
 
@@ -379,7 +408,7 @@
       return placed;
     }
 
-    function renderEvents(){
+    function renderEvents() {
       const cur = nowMinutes();
       eventsBox.innerHTML = "";
 
@@ -398,12 +427,12 @@
 
       const placed = layoutEvents(events, w, startMin, endMin);
 
-      for (const p of placed){
+      for (const p of placed) {
         const el = document.createElement("div");
         el.className = "event";
 
         let laneOffset = p.lane * 54;
-        if (p.time === "22:00" || p.time === "22:30"){
+        if (p.time === "22:00" || p.time === "22:30") {
           laneOffset = 0;
         }
 
@@ -420,10 +449,10 @@
       }
     }
 
-    function updateTimeline(){
+    function updateTimeline() {
       const cur = nowMinutes();
 
-      if (isNight(cur)){
+      if (isNight(cur)) {
         timelineWrap.classList.add("hidden");
         return;
       } else {
@@ -439,17 +468,17 @@
       fill.style.width = `${t * 100}%`;
       marker.style.left = `${t * rail.clientWidth}px`;
 
-      const hh = Math.floor(cur / 60);
-      const mm = cur % 60;
-      markerTime.textContent = `${pad2(hh)}:${pad2(mm)}`;
+      const formatted = formatAmPmParts(cur);
+      timeMain.textContent = formatted.main;
+      timeSuffix.textContent = formatted.suffix;
     }
 
-    function tick(){
+    function tick() {
       setBackgroundWithFade(getCurrentImageFile());
       updateTimeline();
     }
 
-    function init(){
+    function init() {
       const first = `${IMG_DIR}/${getCurrentImageFile()}`;
       bgA.src = first;
       bgA.dataset.src = first;
